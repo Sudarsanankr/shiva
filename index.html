@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101318">
+<title>SHIVA | Divine App</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+  color: #333;
+}
+
+.hero {
+  height: 280px;
+  background: linear-gradient(
+    135deg,
+    #b99713,
+    #bb4d16,
+    #303f86,
+    #328345
+  );
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.om {
+  position: absolute;
+  top: 15px;
+  left: 20px;
+  color: white;
+  font-size: 35px;
+}
+
+.logo {
+  width: 175px;
+  height: 175px;
+  object-fit: cover;
+  border: 5px solid white;
+  background: #fff;
+  box-shadow: 0 5px 20px #0005;
+  z-index: 2;
+}
+
+.profile {
+  background: white;
+  margin: 0 5px;
+  padding: 30px 15px 35px;
+  text-align: center;
+}
+
+.avatar {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  margin: -75px auto 25px;
+  background: #f3bd35;
+  border: 5px solid white;
+  display: grid;
+  place-items: center;
+  font-size: 45px;
+  position: relative;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 19px;
+  margin: 25px 5px;
+}
+
+h1 {
+  font-size: 30px;
+  margin: 15px 0 5px;
+}
+
+.creator {
+  font-size: 25px;
+  color: #555;
+  margin-top: 18px;
+}
+
+.description {
+  color: #777;
+  margin-top: 12px;
+}
+
+.download-title {
+  margin: 22px 5px 0;
+  padding: 20px;
+  background: #9aca31;
+  color: white;
+  font-size: 28px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.download-area {
+  background: white;
+  margin: 0 5px;
+  padding: 35px 15px;
+  text-align: center;
+}
+
+.qr-box {
+  border: 2px solid #eee;
+  border-radius: 20px;
+  padding: 25px 15px;
+  max-width: 420px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.qr-box img {
+  width: 175px;
+  height: 175px;
+}
+
+.qr-text {
+  font-size: 25px;
+  font-weight: bold;
+  color: #555;
+}
+
+.download-btn {
+  width: 85%;
+  max-width: 350px;
+  padding: 20px;
+  background: #91c900;
+  color: white;
+  border: none;
+  border-radius: 18px;
+  font-size: 23px;
+  font-weight: bold;
+  margin-top: 25px;
+  cursor: pointer;
+}
+
+.share-btn {
+  display: block;
+  width: 85%;
+  max-width: 350px;
+  margin: 15px auto;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  background: #202d48;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  background: #151a25;
+  color: white;
+  padding: 30px 15px;
+  margin-top: 20px;
+  line-height: 2;
+}
+
+@media(max-width:400px) {
+  .stats { font-size: 16px; }
+  .qr-text { font-size: 21px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="om">ॐ</div>
+
+  <!-- Shiva artwork -->
+  <img class="logo"
+  src="https://images.unsplash.com/photo-1604608672516-1b7c9f8e8f48?w=500"
+  alt="Shiva Divine">
+</header>
+
+<section class="profile">
+
+  <div class="avatar">ॐ</div>
+
+  <div class="stats">
+    <span>Installs: <b id="installs">0+</b></span>
+    <span>Usages: <b id="usages">0+</b></span>
+  </div>
+
+  <h1>SHIVA</h1>
+
+  <p class="creator">Sudarsanan K R</p>
+
+  <p class="description">
+    Divine Wisdom | Spiritual Universe
+  </p>
+
+</section>
+
+<div class="download-title">
+  Download App
+</div>
+
+<section class="download-area">
+
+  <div class="qr-box">
+
+    <img id="qrcode" alt="App QR Code">
+
+    <div class="qr-text">
+      Scan<br>QR code
+    </div>
+
+  </div>
+
+  <button class="download-btn" id="installBtn">
+    DOWNLOAD
+  </button>
+
+  <button class="share-btn" id="shareBtn">
+    Share App
+  </button>
+
+</section>
+
+<footer>
+  <h2>ॐ नमः ശിവായ</h2>
+  <p>SHIVA DIVINE APP</p>
+  <p>Created by Sudarsanan K R</p>
+  <p>🙏 May Lord Shiva Bless Everyone 🙏</p>
+</footer>
+
+<script>
+
+// Usage counter (this browser only)
+let usage = Number(
+  localStorage.getItem("shiva_usage") || 0
+) + 1;
+
+localStorage.setItem("shiva_usage", usage);
+
+document.getElementById("usages").innerText =
+  usage + "+";
+
+// QR Code
+const appURL = window.location.href;
+
+document.getElementById("qrcode").src =
+  "https://api.qrserver.com/v1/create-qr-code/?size=250x250&data="
+  + encodeURIComponent(appURL);
+
+// PWA installation
+let installPrompt;
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installPrompt = event;
+
+  document.getElementById("installBtn").innerText =
+    "INSTALL APP";
+});
+
+document.getElementById("installBtn")
+.addEventListener("click", async () => {
+
+  if (installPrompt) {
+
+    installPrompt.prompt();
+
+    await installPrompt.userChoice;
+
+    installPrompt = null;
+
+  } else {
+
+    alert(
+      "Open browser menu and choose Add to Home Screen or Install App."
+    );
+
+  }
+
+});
+
+// Share
+document.getElementById("shareBtn")
+.addEventListener("click", async () => {
+
+  if (navigator.share) {
+
+    try {
+      await navigator.share({
+        title: "SHIVA DIVINE APP",
+        text: "Discover Shiva Divine",
+        url: appURL
+      });
+    } catch(error) {}
+
+  } else {
+
+    try {
+      await navigator.clipboard.writeText(appURL);
+      alert("App link copied!");
+    } catch(error) {
+      prompt("Copy app link:", appURL);
+    }
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
